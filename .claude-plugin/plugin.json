@@ -1,0 +1,10 @@
+{
+  "name": "agent-skills",
+  "version": "1.0.0",
+  "description": "Universal AI agent skills collection including multi-dim-audit (end-to-end read-only architecture and module audit).",
+  "author": {
+    "name": "shagnguan"
+  },
+  "repository": "https://github.com/shagnguan/agent-skills",
+  "license": "MIT"
+}

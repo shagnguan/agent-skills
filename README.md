@@ -6,7 +6,11 @@
 
 ```text
 agent-skills/
+├── LICENSE
 ├── README.md
+├── .claude-plugin/
+│   ├── marketplace.json                         # Claude Code 插件市场清单
+│   └── plugin.json                              # 插件元数据定义
 └── skills/
     └── multi-dim-audit/
         ├── SKILL.md                             # 多维全链路审计（主指令、护栏、分档与分级标准）
@@ -42,39 +46,53 @@ agent-skills/
 
 ## 接入与安装方式
 
+### 方式一：一键 CLI 安装（推荐，兼容多款工具）
+
+```bash
+npx skills add shagnguan/agent-skills
+```
+
+仅安装单个技能：
+
+```bash
+npx skills add shagnguan/agent-skills --skill multi-dim-audit
+```
+
+### 方式二：Claude Code 插件市场安装
+
+在 Claude Code 中依次执行：
+
+```text
+/plugin marketplace add shagnguan/agent-skills
+/plugin install agent-skills@shagnguan-agent-skills
+```
+
+### 方式三：手动克隆并接入各工具
+
 先将本仓库克隆到本地任意路径（以下用 `<path-to-agent-skills>` 表示）：
 
 ```bash
-git clone <repo-url> <path-to-agent-skills>
+git clone https://github.com/shagnguan/agent-skills.git <path-to-agent-skills>
 ```
 
-### 1. Antigravity
-
-- **本机全局生效**：在 `~/.gemini/config/skills.json` 中登记 `skills` 目录：
-  ```json
-  {
-    "entries": [
-      {
-        "path": "<path-to-agent-skills>/skills"
-      }
-    ]
-  }
-  ```
-- **单项目团队共享**：将 `skills/multi-dim-audit/` 复制到目标项目的 `.agents/skills/multi-dim-audit/` 并提交到 Git，团队成员拉取后即可自动生效。
-
-### 2. Claude Code
-
-- **个人全局生效**：将 `skills/multi-dim-audit/` 复制（或软链接）到 `~/.claude/skills/multi-dim-audit/`。
-- **单项目团队共享**：放到目标项目的 `.claude/skills/multi-dim-audit/`。
-
-### 3. Cursor
-
-- **个人全局生效**：将 `skills/multi-dim-audit/` 复制（或软链接）到 `~/.cursor/skills/multi-dim-audit/`。
-- **单项目团队共享**：放到目标项目的 `.cursor/skills/multi-dim-audit/`。
-
-### 4. 其他支持 Agent Skills 规范的工具（Codex 等）
-
-将 `skills/<skill-name>/` 目录直接复制或挂载到对应工具的技能发现目录即可。如果将本仓库公开托管到 GitHub，也可通过社区生态工具（如 `npx skills add <owner>/<repo>`）一键安装。
+- **Antigravity**
+  - **本机全局生效**：在 `~/.gemini/config/skills.json` 中登记 `skills` 目录：
+    ```json
+    {
+      "entries": [
+        {
+          "path": "<path-to-agent-skills>/skills"
+        }
+      ]
+    }
+    ```
+  - **单项目团队共享**：将 `skills/multi-dim-audit/` 复制到目标项目的 `.agents/skills/multi-dim-audit/` 并提交到 Git。
+- **Claude Code**
+  - **个人全局生效**：复制到 `~/.claude/skills/multi-dim-audit/`；**项目共享**放到 `.claude/skills/multi-dim-audit/`。
+- **Cursor**
+  - **个人全局生效**：复制到 `~/.cursor/skills/multi-dim-audit/`；**项目共享**放到 `.cursor/skills/multi-dim-audit/`。
+- **其他支持 Agent Skills 规范的工具（Codex 等）**
+  - 将 `skills/<skill-name>/` 目录直接复制或挂载到对应工具的技能发现目录即可。
 
 ---
 
@@ -84,3 +102,7 @@ git clone <repo-url> <path-to-agent-skills>
 2. `SKILL.md` 开头必须包含标准 YAML frontmatter（`name` 与清晰的 `description` 触发条件）。
 3. 保持 `SKILL.md` 精简，采用**渐进式披露**：详细检查清单、模板、脚本与示例按需拆到 `references/`、`scripts/`、`examples/` 中。
 4. 避免在通用技能中硬编码特定项目路径、特定业务行业术语、私有角色名称或内网地址，确保跨团队可复用。
+
+## License
+
+本项目采用 [MIT License](./LICENSE) 开源。

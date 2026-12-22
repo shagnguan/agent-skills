@@ -1,0 +1,29 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "shagnguan-agent-skills",
+  "owner": {
+    "name": "shagnguan"
+  },
+  "plugins": [
+    {
+      "name": "agent-skills",
+      "description": "Universal AI agent skills collection, featuring multi-dim-audit for read-only, evidence-based full-stack architecture and module audits.",
+      "version": "1.0.0",
+      "author": {
+        "name": "shagnguan"
+      },
+      "source": "./",
+      "homepage": "https://github.com/shagnguan/agent-skills",
+      "repository": "https://github.com/shagnguan/agent-skills",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "agent-skills",
+        "code-audit",
+        "architecture-review",
+        "refactoring",
+        "multi-dim-audit"
+      ]
+    }
+  ]
+}
